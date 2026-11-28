@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orphiccc · Commerce &amp; Culture · RILEY</title><style>body{background:#101410;color:#e4e8db;max-width:850px;margin:60px auto;padding:25px;font:17px/2 sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#d2ed93}h1{font-family:serif;font-weight:400}small{color:#a3aa9b}</style><a href="../index.html#works">返回作品档案</a><h1>Orphiccc · Commerce &amp; Culture</h1><small>网站与Shopify主题 · 未接通真实交易</small><pre># Orphiccc · Commercial Edition 4
+
+## 截图与项目检查
+指定路径 `/workspace/scratch/b6530c65457b/upload/image.png` 无法读取：当前执行主机是 Mac，`/workspace` 不存在。另行检查了项目 upload 文件夹（不存在），并搜索 Codex 项目与临时目录中的 image.png，未找到上传截图。未将别的图片冒称为用户截图。
+
+已读取当前浏览器的旧版移动页面，复现孤立的 Newsletter、单薄 Footer 和 Preview 字样；更新后对真实浏览器进行了手机与桌面检查。
+
+原有可保留部分：Orphiccc 字标、暖象牙/鼠尾草/墨绿系统、原创氛围图和文字海报、三业务、Riley Method、业务页、商品模型、原生 Shopify Liquid 表单与购物袋基础。此前缺少双商业入口、完整 Footer、订阅内容承诺、搜索和快速查看。
+
+## 阶段 1 / 首页商业架构
+Hero → 服务/产品双入口 → 三业务 → Riley Method → 产品精选 → 配置式 Seasonal Campaign → Concept / Independent Direction → About → Journal → 购买/委托/定制与 Newsletter → 商业 Footer。
+
+首屏后新增两个等权业务区，桌面左右并排，手机上下排列。左侧明确策略、文化、双语、AI、活动和 PR；右侧明确季节、按需、预售方向、精选、定制和中国供应链。没有把三业务替换为两个按钮。
+
+修改：sections/commerce-doors.liquid、orphic-hero.liquid、business-lanes.liquid、templates/index.json。
+
+Demo：概念产品只有询盘，不代表已经开放预售或已有库存。
+
+## 阶段 2 / 商业页面与商品
+- Shop：分类和 inquiry / pre_order / made_to_order / in_stock 状态筛选；产品卡有理由、场景、状态、价格待询和详情/询盘入口。
+- Quick view：原生 dialog，Escape 关闭、恢复焦点、真实产品详情链接。
+- Product：为什么存在、适合谁、场景、材料/工艺、定制、生产配送、退换；四类媒体角色、原生 variants/product form。缺资料明确请求产品 brief。
+- Services：具体委托范围、合作问答、项目方向与申请入口。
+- Atelier：Brief → Research → Supplier → Sample → Quote → Production 六步说明与定制需求预填。
+- Contact：三类业务选择、产品上下文、预算/国家/时间/描述、供应链勾选、共享参考链接与本机参考图区域。
+- Search：Shopify 原生搜索模板；本地演示可搜索三款概念与两类业务。
+- Campaign：保留 Shopify 图片/视频、日期、多语言、合集、CTA、社媒/竖屏资产字段；本地 campaign.html 可切换六个节日方向。没有真正生效的折扣或预售承诺。
+
+修改：snippets/product-card.liquid、sections/main-collection.liquid、main-product.liquid、contact.liquid、featured-edit.liquid、project-index.liquid、seasonal-campaign.liquid、assets/commerce.js；扩展商品 schema、example 数据和 metafield 清单。预览统一由 work/commercial_preview.py 生成，避免重建回退到旧 Footer。
+
+Demo：本地无 Shopify runtime、付款、加购订单、真实变体、远程上传或邮件投递。快速查看与筛选是真实前端交互；本地表单只下载需求书。主题启用原生购买需要先配置真实价格、变体、库存和履约，enable_sales 默认仍关闭。
+
+## 阶段 3 / 导航、底部与手机
+导航包含 Home、Objects、Services、Commerce Atelier、Journal、About、Contact；工具区包含语言、Search、Bag 和 Inquire。移动菜单可展开、选页收起、Escape 关闭。
+
+Newsletter 与最后的购买/委托入口并列，手机以分隔线串联；解释月度、有内容才分享、不每日打扰、可取消订阅。正式主题使用 customer form；本地明确 Demo 未接通，未保存邮箱。
+
+Footer 有品牌定位、完整商业导航、订单政策、购物袋与联系入口；已移除 Footer 和本地页面中的 Preview 字样。社交/Email 是真实配置字段，只有提供实际链接后才显示，不伪造账号。所有页面底部使用同一组件。
+
+修改：sections/header.liquid、footer.liquid、next-step.liquid、journal-index.liquid；config/settings_schema.json；layout/theme.liquid；assets/commercial.css。原有配色、首屏影像、项目海报保留。
+
+## 验证
+- 1440px 桌面：双入口分别宽 607px、高 543px，等权并排；无横向溢出。
+- 375px 手机：双入口分别宽 330px、约 634px，高度接近；无横向溢出，无 Preview 字样。
+- 427px 手机：Newsletter 与 Footer 实际视觉检查；图片无加载失败，Footer 内容完整。
+- Quick view 打开、Escape 关闭、分类筛选、空预售状态通过。
+- 搜索“翻译”得到 Services；商品询盘自动选择 Riley Objects 并带入 Archive Candle。
+- 当前浏览器控制台没有记录到错误。
+- JS、JSON、Liquid section schema、模板/资源/本地链接、ZIP 完整性另外检查。
+
+未完成的验证：Shopify Theme Check、实际 Liquid 渲染、平台 email 回执、订阅保存、支付/运费/税费/退换流程；没有将本地预览冒充已营业商店。
+
+## 后台与资料仍需配置
+1. 创建 Shopify 店铺，上传 orphiccc-shopify-theme.zip 为草稿；按已有架构文档创建页面和模板关联。
+2. 补充真实商品、规格、图像角色、价格、生产配送、定制/退换规则；保留未可售商品为草稿或仅询盘。
+3. 设置真实邮箱、Instagram、TikTok、LinkedIn；未提供的渠道暂不显示。
+4. 核准政策和经营主体，并将 Footer policy 链接换成 Shopify 正式政策链接。当前政策页是显式待配置页面，不是法律条款。
+5. 订阅和联系表单在实际店铺测试后才能称为已接通。
+
+下一步应先补充商品/案例/联系方式并做店铺草稿验收，再发布。无需添加复杂数据库、会员或额外支付系统。
+</pre></html>

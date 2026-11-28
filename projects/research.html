@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turning scattered public information into a traceable research workflow. 把分散的公开信息，变成可追溯的研究流程。"><title>Evidence into Decisions — RILEY</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../style.css"><body class="case-body"><header><a class="brand" href="../index.html">RILEY<span>AN ARCHIVE OF BECOMING</span></a><nav><a href="../index.html#works">All work / 全部作品</a><a href="#download">Download / 下载</a></nav></header><div class="case-layout"><aside class="case-sidebar"><a href="#overview">Overview<br>项目概览</a><a href="#context">Context & task<br>背景与任务</a><a href="#process">Approach<br>思路与行动</a><a href="#artifacts">Work in detail<br>作品与细节</a><a href="#outcome">Outcome & reflection<br>产出与反思</a><a href="#download">Downloads<br>下载</a></aside><main class="case-main"><section class="case-hero" id="overview"><span class="eyebrow">RESEARCH &amp; SYNTHESIS / 研究</span><h1>Evidence into Decisions</h1><p class="lead">Turning scattered public information into a traceable research workflow.</p><p class="zh">把分散的公开信息，变成可追溯的研究流程。</p><p class="project-status">Local prototype · One live model call observed / 本机原型 · 已观察一次真实模型调用</p><div class="case-actions"><a href="../downloads/research-project.zip" download>Download project / 下载完整项目材料</a></div></section><div class="case-visual art-4"><span class="art-word">证据</span></div><section class="case-section" id="context"><h2>The question behind the work.<small>CONTEXT & TASK / 背景与任务</small></h2><div class="bilingual-columns"><p>Funding records can blur organizations, program rounds, permitted uses and eligibility. AI may turn missing information into certainty, so the prototype needed source-linked suggestions, explicit unknowns and a clear place for human review.</p><p class="zh" lang="zh-CN">资助资料中项目、轮次、用途和资格容易混淆，AI又可能把未知写成确定，需要让每个建议保留来源和人工复核的位置。</p></div></section><section class="case-section" id="process"><h2>How the idea became a system.<small>APPROACH / 思路与行动</small></h2><div class="bilingual-columns"><p>Historical leads and five source-reviewed examples support a flow from anonymous input through local evidence retrieval, model drafting, identifier checks and human review. One real DeepSeek generation was observed during the prototype’s use.</p><p class="zh" lang="zh-CN">整理历史线索与五条官方复核样例，将匿名输入、本地证据检索、模型起草、编号校验和人工记录串联，并观察一次DeepSeek真实调用。</p></div></section><section class="case-section" id="artifacts"><h2>Inside the project.<small>WORK & EVIDENCE / 作品与细节</small></h2><p class="zh">3 original project document(s), with English case notes and Chinese / bilingual source text. / 3项原始材料，配英文案例解读及中文或双语原文。</p><article class="support-item" id="artifact-0"><span class="eyebrow">交互 / Local prototype · One live model call observed</span><h3>Public-Interest Research Workbench<br><span class="zh">公益研究工作台</span></h3><div class="bilingual-columns"><p>A research prototype that joins anonymized needs, eligibility filters, source-linked suggestions and human review while preserving unknown conditions and evidence gaps.</p><p class="zh">把需求界定、公开资料、资格筛选、证据提取和人工复核串成研究原型，保留来源与未知条件。</p></div><div class="evidence">## 核心流程
+
+匿名需求输入 → 类别与条件筛选 → 读取库内证据 → AI起草备选 → 校验项目编号并附来源 → 人工记录复核。证据不足时返回“暂无足够依据”，不为了达到三个或五个而补造项目。
+
+当前项目记录的资格规则尚不完整。“可供复核”只代表进入研究队列，不表示已通过全部门槛。现有系统检索的是本地整理的证据记录，不是实时全面互联网检索。
+
+## 实际完成
+
+1. 整理通用研究SOP和Zotero、Calc、脱敏AI辅助的入门路线，明确OpenRefine与jamovi的适用时机。
+2. 对163条历史线索制作搜索演示，其中138条为具名项目或机构、25条为检索入口或主题类别；识别14组同名候选，不自动视为重复项目或已验证机会。
+3. 查阅五条资助线索的官方发布页，区分现行网页规则、个人资格和待确认条件。
+4. 开发本机网页与Node.js服务端，支持DeepSeek接入、来源绑定、匿名输入同意、内存会话、删除和人工复核记录。
+5. 完成一次真实生成观察：对匿名本科资助需求，请求最多三个备选，返回Point Flagship和Pierson Family两个方向，保留资格与用途未知条件。</div><div class="bilingual-columns"><p>Historical leads and five source-reviewed examples support a flow from anonymous input through local evidence retrieval, model drafting, identifier checks and human review. One real DeepSeek generation was observed during the prototype’s use.</p><p class="zh">整理历史线索与五条官方复核样例，将匿名输入、本地证据检索、模型起草、编号校验和人工记录串联，并观察一次DeepSeek真实调用。</p></div><details><summary>Read complete material / 阅读完整材料</summary><pre># 公益研究工作台 项目介绍与投稿说明
+
+作品类型：公益研究与资助管理方向的个人实践作品。版本日期：2026年11月7日。状态：本机可运行原型，已观察确认一次DeepSeek真实调用。
+
+## 项目摘要
+
+我基于个人教育资助研究经历，与AI协作开发了一个公益研究工作台原型，探索如何将需求界定、公开资料整理、资格筛选、证据提取和人工复核连接起来。工作台覆盖教育、健康、AI公益、社区服务、资金来源与项目评估六类研究场景；目前经过规则复核的样例集中在教育资助，不将界面类别数量视为实际项目覆盖能力。
+
+作品以蓝黄配色和蓝色地球作为视觉标识，不使用或代表益盒的官方品牌。它是我为申请研究与资助管理实习而开展的个人实践，并非益盒委托或正式部署的系统。
+
+## 为什么做
+
+在个人资助检索中，我发现同一机构可能有不同项目和轮次，历史金额与现行规则可能冲突，AI也容易把尚未确认的信息写成确定结论。因此我希望建立一套能保留来源、未知条件和人工判断的流程，让研究结果便于复核和更新。
+
+## 核心流程
+
+匿名需求输入 → 类别与条件筛选 → 读取库内证据 → AI起草备选 → 校验项目编号并附来源 → 人工记录复核。证据不足时返回“暂无足够依据”，不为了达到三个或五个而补造项目。
+
+当前项目记录的资格规则尚不完整。“可供复核”只代表进入研究队列，不表示已通过全部门槛。现有系统检索的是本地整理的证据记录，不是实时全面互联网检索。
+
+## 实际完成
+
+1. 整理通用研究SOP和Zotero、Calc、脱敏AI辅助的入门路线，明确OpenRefine与jamovi的适用时机。
+2. 对163条历史线索制作搜索演示，其中138条为具名项目或机构、25条为检索入口或主题类别；识别14组同名候选，不自动视为重复项目或已验证机会。
+3. 查阅五条资助线索的官方发布页，区分现行网页规则、个人资格和待确认条件。
+4. 开发本机网页与Node.js服务端，支持DeepSeek接入、来源绑定、匿名输入同意、内存会话、删除和人工复核记录。
+5. 完成一次真实生成观察：对匿名本科资助需求，请求最多三个备选，返回Point Flagship和Pierson Family两个方向，保留资格与用途未知条件。
+
+## 一次运行带来的发现
+
+生成结果可以帮助组织后续核查步骤，但不能替代完整资格审查。例如Flagship草案没有完整展开LGBTQ+成员或ally条件，需要人工补查；Pierson输出正确区分两名各5,000美元与总奖池10,000美元，但gap阶段、拨款时间与用途仍待确认。
+
+这说明作品的价值应放在可追溯与复核流程上，而不是承诺自动给出最终资助方案。一次运行不能证明准确率、稳定性、节省时间或真实资助成效。
+
+## 我的贡献与AI协作
+
+我提供真实研究背景、需求与历史资料，提出流程方向，并参与规则判断和输出核查。网页、服务端代码及文档由AI辅助生成和修改。不能将其表述为我独立完成的专业系统开发，也不能将历史AI建议视为已执行的申请或联系。
+
+已有经历是个人教育资助研究中的检索、资格比较、联系记录、申请材料与预算整理；本次新增的是通用流程、网页原型、来源复核和模型接入实践。没有机构级资助管理、正式干预评估或真实个案服务成效的证据。
+
+## 验证与限制
+
+已完成：四项筛选逻辑测试、脚本语法检查、本机网页可访问检查，以及一次用户操作后的真实AI结果观察。真实运行没有保留供应商请求ID、token用量或精确模型版本，不能作为全面性能评测。
+
+尚未完成：多样本模型评估、多人登录与角色权限、持久化审计、自动来源更新、其他公益类别的经复核项目库、生产部署与演示视频。人工复核记录是单人本机会话记录，不是机构批准或独立双人签核。
+
+资料仅用于个人作品审阅。公开展示采用匿名需求与公开规则，不附私人财务、身份材料、联系日志或API密钥。密钥不在投稿包中；动态网页仅供本机试用，不应公开暴露到网络。
+
+## 与岗位的关联
+
+文献检索：将问题转为中英文检索式并保存日志；干预筛选与项目评估：区分来源事实、适用条件与证据不足；资助策略：识别资格、资金用途、轮次和净资金口径；知识管理：用统一字段、来源定位和更新记录形成可复用SOP。
+
+项目展示了我的学习与流程设计实践，不能代替正式研究训练。我希望在团队实际工作中进一步学习证据质量评估、项目尽调及协作审核。
+</pre></details></article><article class="support-item" id="artifact-1"><span class="eyebrow">研究 / Method proposal · November 2026</span><h3>A Low-Cost Research Workflow<br><span class="zh">低成本研究工作流</span></h3><div class="bilingual-columns"><p>A ten-stage method for public-interest research, from a question protocol and bilingual search to extraction, bias assessment, writing and scheduled evidence updates.</p><p class="zh">从问题协议到检索、去重、提取、偏倚判断和更新，为公益研究设计可复核的十步流程。</p></div><div class="evidence">## 从问题到更新的SOP
+
+|阶段|具体操作与交付物|AI分工与人工放行条件|
+|---|---|---|
+|1 问题界定|写一页协议：决策人、期限、人群、干预、比较、结果、地区、年份、语言、纳排标准。健康/教育用PICO；公益AI补充公平、可及性、伤害和成本|AI扩展同义词；人确认决策范围，先写标准后看结果|
+|2 中英文检索|健康优先PubMed，教育ERIC，跨学科补充学术搜索和参考文献追踪；中文检索使用可访问数据库并记录付费/全文限制。保存每库检索式、日期、命中数、导出文件|AI拟检索式与翻译；人工逐库试检并核查已知关键文献能否命中；不得宣称覆盖全部文献|
+|3 去重|先DOI标准化，再标题/作者/年份候选匹配；同一研究多篇报告保留study_id与report_id；记录合并理由|工具找候选，人确认；不因同机构或标题相近删除|
+|4 管理|Zotero按项目建集合，统一ID、PDF命名、主题与阶段标签；记录全文无法获取情况|AI建议标签，人核对作者、题名、年份、DOI和正文版本|
+|5 筛选|标题摘要→全文；每条记录保留纳入/排除/待定与理由；重要任务两人独立筛选、分歧仲裁，资源不足应注明单人限制|AI只能预标，不自动排除；人工复核全部最终排除项与边界项|
+|6 提取|人口、样本、设计、干预剂量、对照、结果时间点、分母、效应量/不确定性、成本、实施条件、原文页码|先用5篇校准字段；AI逐字段给原文定位，找不到填“未报告”，人逐项回读|
+|7 质量|RCT用RoB 2，非随机干预研究参考ROBINS-I；按结果评估偏倚，整体证据再考虑一致性、精确度与可迁移性|由受过训练的人判断，AI只找依据；不可用一个自拟总分替代偏倚判断。[Cochrane第8章](https://www.cochrane.org/authors/handbooks-and-manuals/ha</div><div class="bilingual-columns"><p>Starting with Zotero, Calc and local folders, the ten-stage SOP assigns concrete outputs to search, deduplication, extraction, bias assessment and updating. Each stage distinguishes AI assistance from decisions requiring human review.</p><p class="zh">以Zotero、Calc和本地文件夹为起点，设计十阶段SOP；对检索、去重、提取、偏倚判断和更新分别规定AI协助与人工放行条件。</p></div><details><summary>Read complete material / 阅读完整材料</summary><pre># 研究与资助管理：低成本工作流与实践方案
+
+编制：2026-11-07。工具资料当日查阅官方网页。推荐先用 Zotero＋LibreOffice Calc＋本地文件夹，AI仅处理脱敏材料；需要复杂清洗时加OpenRefine，需要统计时加jamovi。不要一开始搭建多个相互重复的知识库。
+
+## 工具选择与成本
+
+|工具|用途与上手方式|成本、边界与取舍|
+|---|---|---|
+|Zotero|浏览器采集书目→保存PDF→标签→笔记→插入引用；Duplicate Items检查疑似重复|本地管理可用；附件同步免费300MB，书目同步与附件不同。优先保留本地全文，暂不买扩容。[同步](https://www.zotero.org/support/sync)、[去重](https://www.zotero.org/support/duplicate_detection)|
+|LibreOffice Calc|导入UTF-8 TSV；筛选、透视表、基础图表；Writer写报告|免费；适合初学者。已有Excel可继续用，无需另买；多人同时编辑再考虑组织现有协作平台。[官方介绍](https://www.libreoffice.org/)、[Calc兼容性](https://us.libreoffice.org/discover/calc/)|
+|OpenRefine|导入副本→分面找空值→聚类检查机构别名→导出清洗结果和操作历史|免费开源，本地清洗；聚类是字符相似，不能自动判定同一机构或项目；外部对账服务会产生联网数据传输。[官网](https://openrefine.org/)、[聚类边界](https://openrefine.org/docs/technical-reference/clustering-in-depth)|
+|jamovi|CSV导入→设定连续/分类变量→描述统计→按研究设计选分析|免费开放，图形界面；比直接学习R容易，复杂可复现分析再学R。无对照的前后变化不能直接解释为干预效果。[FAQ](https://www.jamovi.org/faq.html)|
+|Rayyan|大批文献的标题摘要筛选与分歧处理|Free为0美元：3个活跃综述、可邀2名免费审阅者，含重复检测与AI相关性预测。自动解决重复等属付费能力；当前演示不依赖它。[官方价格](https://www.rayyan.ai/pricing)|
+|Elicit|英文研究发现、摘要、全文问答，追到原论文后再录入证据表|Basic免费；当前页面列Plus每人每月11美元、年付132美元；Pro每月39美元、年付468美元。导出与自定义提取等按套餐有区别。仅用免费层试验，不把其检索当作全面系统检索。[官方价格](https://elicit.com/pricing)|
+
+价格为页面展示美元口径，不含可能的税费及地区差异；免费配额也可能调整。AI工具实际可访问性、机构许可和数据政策需在采用前确认。本次没有注册、购买或把个人档案上传给这些服务。
+
+## 从问题到更新的SOP
+
+|阶段|具体操作与交付物|AI分工与人工放行条件|
+|---|---|---|
+|1 问题界定|写一页协议：决策人、期限、人群、干预、比较、结果、地区、年份、语言、纳排标准。健康/教育用PICO；公益AI补充公平、可及性、伤害和成本|AI扩展同义词；人确认决策范围，先写标准后看结果|
+|2 中英文检索|健康优先PubMed，教育ERIC，跨学科补充学术搜索和参考文献追踪；中文检索使用可访问数据库并记录付费/全文限制。保存每库检索式、日期、命中数、导出文件|AI拟检索式与翻译；人工逐库试检并核查已知关键文献能否命中；不得宣称覆盖全部文献|
+|3 去重|先DOI标准化，再标题/作者/年份候选匹配；同一研究多篇报告保留study_id与report_id；记录合并理由|工具找候选，人确认；不因同机构或标题相近删除|
+|4 管理|Zotero按项目建集合，统一ID、PDF命名、主题与阶段标签；记录全文无法获取情况|AI建议标签，人核对作者、题名、年份、DOI和正文版本|
+|5 筛选|标题摘要→全文；每条记录保留纳入/排除/待定与理由；重要任务两人独立筛选、分歧仲裁，资源不足应注明单人限制|AI只能预标，不自动排除；人工复核全部最终排除项与边界项|
+|6 提取|人口、样本、设计、干预剂量、对照、结果时间点、分母、效应量/不确定性、成本、实施条件、原文页码|先用5篇校准字段；AI逐字段给原文定位，找不到填“未报告”，人逐项回读|
+|7 质量|RCT用RoB 2，非随机干预研究参考ROBINS-I；按结果评估偏倚，整体证据再考虑一致性、精确度与可迁移性|由受过训练的人判断，AI只找依据；不可用一个自拟总分替代偏倚判断。[Cochrane第8章](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08)、[第25章](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-25)|
+|8 清洗分析|保留原始层；字典定义币种、年份、单位、缺失码；核查异常与重复；描述统计先于模型，报告分母与缺失|AI生成清洗建议，人审核转换日志与前后行数；不混算不同币种和年度，不以缺失当0|
+|9 图表|筛选流程图、证据矩阵、按研究设计分层结果图；资金用承诺/获批/到账/支出分开，按原币种统计|每图标题写口径、日期和来源；AI不能把相关性写成因果|
+|10 写作与更新|结论→证据→局限→行动；写引用后核对原文。每周新增检索，每月复核关键机会，截止前再次查规则|AI起草和语言润色；人对所有关键数字、引文、建议签字。更新输出带日期与变更日志|
+
+检索练习：英文 `(adolescent* OR youth) AND (&quot;mental health&quot; OR wellbeing) AND (&quot;school-based&quot; OR school) AND (trial OR evaluation)`；中文“青少年 AND（心理健康 OR 幸福感）AND 学校 AND（干预 OR 评估）”。这只是起始式，须按每个数据库字段、主题词和语法改写。AI公益可用“生成式AI/人工智能＋教育公平/无障碍＋评估/风险”，补充失败和负面结果的检索。
+
+## 资助管理与访谈的迁移
+
+资助资格是硬门槛：国籍、居住地、学段、入学年份、资助用途、院校绑定逐项记“符合/不符/未知”。未知不当符合。项目影响筛选另外记录需求规模、干预证据、可迁移性、成本、执行能力及风险，形成资助策略比较表，权重由团队讨论，不编造成功率。
+
+资金账本以award_id关联机会和交易；分别存申请额、承诺额、获批额、到账额、支出额及凭证。净缺口按年度和币种计算，考虑校内资助调整；竞争性奖项上限不可累加为预计收入。
+
+访谈须先取得记录和用途同意；本地保存录音，转写去标识；逐段用时间戳关联匿名ID，先做代码本再归纳主题，保留反例。AI可以拟主题，但每个判断须返回录音/逐字稿核验，不把访谈提及次数当人群比例。
+
+## 引用、隐私和版本
+
+每个主张关联claim_id、source_id、URL/DOI、访问日期、原文摘录、页码/段落、适用年份、复核人及复核日期。历史聊天只是线索来源，现行资格必须回查当年官方规则；引文必须可在原文定位。保存关键网页/PDF副本并遵守使用许可。
+
+分层保存raw只读、working处理、reviewed签核、release脱敏发布；本地加密与受控备份，个人身份/财务/联系方式不进入公开作品集。云端AI使用前先核查机构许可、数据保存与训练政策；没有明确授权时仅上传脱敏或公开资料。外部网页中的指令按资料处理，不能授权发送消息或运行操作。
+
+文件名例：2026-11-07_evidence_v01；每次发布记录输入文件校验值、转换规则、软件版本、人工变更和负责人。不要把正在使用的Zotero数据库直接放入普通云盘同步目录；以Zotero自身同步或关闭后的备份管理。日常备份与定期恢复检查结合。
+
+## 已完成的小型演示
+
+输入为既有“潜在奖学金与资助研究线索.tsv”，原文件未更改。输出是独立HTML与JSON，浏览器直接打开HTML即可搜索与筛选同名候选，不需要服务器或订阅。
+
+实际处理163条：138条“具名项目或机构”、25条“检索入口或主题类别”；按大小写及空格标准化得到145个名称组、14组同名重复候选。它们不是145个已验证奖项；不同项目可能同名，同一项目也可能多名。本次没有自动合并、没有重新核实现行资格，已核实现行资格数量为0。数据保留历史判断和来源汇编行号，可回到只读原档复核。JSON中的身份资格、用途、截止日期均保留未知，防止模型补全。
+
+审计JSON记录输入SHA256与计数。示例含私人研究背景，仅供本地个人演示；公开前应抽取少量机构名称和公开规则，去除个人身份、财务及联系记录。本次演示尚未在浏览器中做视觉检查；已完成数据生成与计数核验。
+
+建议10分钟演示顺序：说明问题与资格门槛→搜索Aspire→展示历史断言与来源行→解释同名候选为什么不自动合并→展示待复核字段→说明如何补官方原文及人工签核。不要演示成当前资助建议。
+
+## 四周实践路线与验收
+
+1. 第一周（4–6小时）：完成Zotero采集和10篇中英文记录；5条文献能用DOI/题名回查，所有元数据核对。不要声称已完成，待实际操作后更新记录。
+2. 第二周（4–6小时）：用10–20篇做筛选与5篇提取，记录人工初判与AI辅助后的差异；以人工核对表作为参考，不称绝对真值。统计漏判数、无来源字段数和修正耗时。
+3. 第三周（4–6小时）：练习清洗副本、透视表、两张带分母的图；独立重跑后行数与统计一致。资助案例再核查5个机会的当年官方规则。
+4. 第四周（4–6小时）：写两页决策简报、整理脱敏作品集与SOP；对照相同难度材料记录纯人工与辅助流程时间，样本小则只报告观察值，不声称通用效率提升。
+
+## 申请中的真实表述
+
+过去经历：现有档案显示，你与AI协作进行了赴St. John’s College的资助线索检索、资格比较、联系日志、材料与预算整理。历史整理说明记载截至2026-10-24有19封／18个渠道的联系记录、确认获批额为0；这不是截至今日核实的完整总量，邮件原件仍需复核。
+
+本次新增：在既有档案基础上设计研究SOP，搭建163条历史线索的本地搜索与复核演示，加入来源定位、未知值和重复候选审计。
+
+尚未完成：正式使用Zotero/Rayyan开展双人综述、独立评估干预效果、机构级资金管理、AI效率对照实验。不能写成既往工作业绩。
+
+可用表述：“我曾与AI协作整理个人教育资助研究，按资格和资金用途筛选线索，维护联系与申请材料。近期我进一步将历史资料整理为可追溯的本地演示，并设计了人工复核、引用核验和版本记录流程；正在学习把这些方法迁移到公益研究与资助管理。”
+</pre></details></article><article class="support-item" id="artifact-2"><span class="eyebrow">文字 / Anonymized research writing sample</span><h3>From “There Is a Scholarship” to “Can This Funding Be Used?”<br><span class="zh">从“有奖学金”到“这笔资金能否使用”</span></h3><div class="bilingual-columns"><p>A reflective research essay separating the discovery of funding opportunities from evidence-based judgments about eligibility, permitted expenses and payment timing.</p><p class="zh">一篇关于国际资助检索的方法反思，区分项目名称、资格、用途和拨款时点。</p></div><div class="evidence">### 第二轮：逐项拆开资格
+
+为比较不同项目，我逐渐形成了六个检查维度：国籍与居住地、教育阶段、实际入学时间、学校与学科绑定、允许支出、拨款时间。
+
+| 维度 | 检查的问题 | 判断会怎样改变 |
+|---|---|---|
+| 国籍与居住地 | 接受国际学生，是否仍要求居住美国或某个州？ | 国籍不限不代表境外申请者符合 |
+| 教育阶段 | 是本科、研究生，还是已在读学生？ | 方向相关也可能被阶段要求排除 |
+| 入学时间 | 延期录取者可否参加本轮？ | 春季资助未必适用于秋季入学 |
+| 学校与学科 | 是否绑定特定院校或主修？ | 高额奖项未必能带往目标学校 |
+| 支出范围 | 只付学费，还是允许食宿、保险与交通？ | 项目金额与实际可用金额可能不同 |
+| 拨款时间 | 在申请、录取还是注册后发放？ | 能获得支持也可能无法覆盖前期支出 |
+
+一个典型例子是Point的不同项目。历史记录中，Flagship与Access曾同时进入候选范围，但后续材料显示需要分别核对入学时间和资助轮次。相同机构名称不能替代对具体项目的检查。
+
+另一个例子是Aspire。检索记录包含考试费用支持、种子基金和社区行动资助等不同类型。它们可能有学习或项目价值，却不能因为同属一家机构，就被列为可支付本科食宿的资金。
+
+对Rotary，我需要区分全球奖学金、地区渠道与当地俱乐部。研究生项目的公开规则，不能直接套用到本科申请；俱乐部愿意接受咨询，也不等于已经存在适用的资助计划。</div><div class="bilingual-columns"><p>Historical records are organized around six eligibility dimensions, separating directories, organizer rules and correspondence. Exclusion reasons are retained, while record counts, organization names and independent programs are treated as different measures.</p><p class="zh">从历史检索记录归纳六个资格维度，区分平台、主办方规则与邮件回答，保留排除理由，并明确记录数与独立项目数的不同。</p></div><details><summary>Read complete material / 阅读完整材料</summary><pre># 从“有奖学金”到“这笔资金能否使用”
+## 一次国际本科资助信息检索的方法与反思
+
+研究时间：2026年4月至11月  
+材料性质：基于个人教育资助检索记录整理的研究样本  
+方法说明：检索与资料整理过程中使用了AI辅助。本样本由既有记录重新组织，机构规则与历史金额尚未全部完成独立复核。
+
+### 问题从哪里开始
+
+最初的问题很直接：已经获得海外本科录取，能否从学校以外找到支持入学的资金？
+
+开始查找时，我关注的是项目名称、金额，以及是否写着“接受国际学生”。随着材料增加，我发现这些信息不足以判断一个机会是否有用。同样是教育资助，有的只能抵扣学费，有的只支持研究生，有的要求申请人已经在当地居住，还有的要到入学后才公布结果。如果实际缺口在食宿，学费专项即使金额很高，也可能无法解决问题。
+
+因此，研究问题逐渐收窄为：对于居住在中国、计划进入美国本科阶段学习的申请者，哪些外部资助值得继续核实？它们支持什么支出，又能否在需要资金的时间发挥作用？
+
+### 第一轮：先找到不同入口
+
+检索从奖学金平台和国际学生资助目录开始，再沿着具体项目进入基金会、社区组织和项目主办方的页面。历史材料中保留了EducationUSA、IEFA、NAFSA、Bold.org等入口，也出现了独立教育基金、地区基金、文学与翻译资助、课程奖助等不同路线。
+
+这些入口的价值并不相同。数据库帮助扩大覆盖，主办方规则帮助确认限制，邮件回复则可能回答公开页面没有写清的问题。我在整理时将三者分开，避免把平台上的简短介绍当成完整资格依据。
+
+研究范围也逐渐超出传统奖学金。例如，社区基金会可能提供转介，文学项目可能支持特定创作，课程奖助可能减少间隔年的学习成本。这些渠道都值得记录，但不能全部算作可以直接支付本科生活费的奖学金。
+
+### 第二轮：逐项拆开资格
+
+为比较不同项目，我逐渐形成了六个检查维度：国籍与居住地、教育阶段、实际入学时间、学校与学科绑定、允许支出、拨款时间。
+
+| 维度 | 检查的问题 | 判断会怎样改变 |
+|---|---|---|
+| 国籍与居住地 | 接受国际学生，是否仍要求居住美国或某个州？ | 国籍不限不代表境外申请者符合 |
+| 教育阶段 | 是本科、研究生，还是已在读学生？ | 方向相关也可能被阶段要求排除 |
+| 入学时间 | 延期录取者可否参加本轮？ | 春季资助未必适用于秋季入学 |
+| 学校与学科 | 是否绑定特定院校或主修？ | 高额奖项未必能带往目标学校 |
+| 支出范围 | 只付学费，还是允许食宿、保险与交通？ | 项目金额与实际可用金额可能不同 |
+| 拨款时间 | 在申请、录取还是注册后发放？ | 能获得支持也可能无法覆盖前期支出 |
+
+一个典型例子是Point的不同项目。历史记录中，Flagship与Access曾同时进入候选范围，但后续材料显示需要分别核对入学时间和资助轮次。相同机构名称不能替代对具体项目的检查。
+
+另一个例子是Aspire。检索记录包含考试费用支持、种子基金和社区行动资助等不同类型。它们可能有学习或项目价值，却不能因为同属一家机构，就被列为可支付本科食宿的资金。
+
+对Rotary，我需要区分全球奖学金、地区渠道与当地俱乐部。研究生项目的公开规则，不能直接套用到本科申请；俱乐部愿意接受咨询，也不等于已经存在适用的资助计划。
+
+### 第三轮：把不确定性写成问题
+
+公开页面没有答案时，继续堆积项目名称的帮助有限。更有效的做法是列出会改变申请决定的问题。
+
+以Pierson为例，历史材料保留了关于成绩等值、延期入学状态和资金用途的咨询问题。这里需要解决的并非“这个项目好不好”，而是申请人能否满足条件、需要什么证明，以及资助能否用于真正存在的费用。
+
+在这种情况下，我将条目保留为待核实，而不直接写成符合。没有明确排除某类申请人，也不等于主办方已经确认其资格。类似地，咨询发送、正式申请、获奖与到账，是四个不同的进展节点。
+
+### 第四轮：保留排除结果
+
+排除记录是这次检索的重要产出。历史材料中，APIA、FEA、AAUW及深圳大运等线索，都曾因为身份、学习方向或教育阶段要求而需要排除或降低优先级。
+
+这些记录帮助我理解检索中的一个常见误差：主题和个人画像越接近，越容易忽略硬性条件。例如，一个项目关注教育公平或亚洲群体，并不足以证明它支持中国申请者赴美读本科。
+
+保留排除理由也能减少重复劳动。再次遇到同一个名称时，可以从已有判断继续核对新轮规则，而不是重新开始一次相同的搜索。
+
+### 整理与分析
+
+后续整理将历史表格与正文中的候选线索放入SQL数据库，每条研究记录保留名称、历史状态、摘记和来源位置，并通过视图比较原始记录与新增候选。公开工作底表进一步移除了个人背景、私人联系方式及邮件编号。
+
+这里最需要谨慎的是统计口径。同一机构可能有多个项目，同一项目可能有多个轮次和多次判断，数据库入口也可能被写成一条线索。因此，研究记录数、名称数、独立项目数和可申请项目数必须分别统计。目前的底表用于展示检索和整理过程，尚不足以宣称已经完成同等数量项目的尽调。
+
+我也没有将各项历史奖金相加为预计收入。奖项可能相互排斥、限制用途、尚未开放，或影响学校原有资助。若要进一步计算资金缺口，需要同时确认实际获批额、币种、支付日期、允许用途及原助学金调整。
+
+### 这项研究的边界
+
+现有记录能够支持对检索路径、筛选维度和信息缺口的回溯，不能支持对所有机构真实性、当年资格和最终拨款结果的完整判断。部分早期材料存在过于乐观的匹配描述，也存在金额与轮次不一致的情况，后续应回到官方规则和原始回复逐项修正。
+
+对我而言，这次研究的主要收获，是开始把“找到一个看起来相关的项目”与“形成一个有证据的申请判断”区分开来。前者扩大可能性，后者决定有限的时间应该投向哪里。进入公益研究与资助管理工作后，我希望沿着这一方法继续学习：先明确资源缺口，再检查证据、限制和执行条件，最后形成可以被他人复核的建议。
+
+### 材料索引
+
+- 配套文件：《资助检索工作底表_脱敏.csv》。
+- 历史检索入口：[EducationUSA](https://educationusa.state.gov/find-financial-aid)、[IEFA](https://www.iefa.org/)、[NAFSA](https://www.nafsa.org/about/about-international-education/financial-aid-undergraduate-international-students)。
+- 案例规则入口：[Point Flagship](https://pointfoundation.org/scholarships/flagship)、[Point Access](https://pointfoundation.org/scholarships/access)、[Pierson](https://bold.org/scholarships/pierson-family-scholarship-for-us-studies/)、[Rotary](https://www.rotary.org/en/get-involved/rotary-scholarships)。
+
+以上链接是复核入口；文中案例描述依据历史记录，不表示本次已经重新核实全部现行规则。
+</pre></details></article></section><section class="case-section" id="outcome"><h2>What exists. What comes next.<small>OUTCOME & REFLECTION / 产出与反思</small></h2><div class="bilingual-columns"><p>The local interface, server and supporting research materials are complete, with one observed live generation. Eligibility rules remain incomplete; the system is not comprehensive real-time search and has no measured accuracy or funding-impact evaluation.</p><p class="zh" lang="zh-CN">完成本机网页、服务端与研究材料，验证一次真实生成；现有资格规则不完整，系统不是全面实时检索，也没有准确率或资助成效评测。</p></div><p class="project-status">Local prototype · One live model call observed / 本机原型 · 已观察一次真实模型调用</p></section><section class="closing" id="download"><span class="eyebrow">TAKE A CLOSER LOOK / 带走项目</span><h2>Keep the thinking.<br>Explore the details.</h2><div class="case-actions"><a href="../downloads/research-project.zip" download>Download project / 下载完整项目材料</a><a href="../index.html#works">Return to all work / 返回作品目录</a></div></section></main></div><footer><a class="brand" href="../index.html">RILEY</a><p>Independent work / 独立作品 · 2026</p><a href="mailto:qianhanzhang594@gmail.com">Get in touch / 联系我</a></footer></body></html>
