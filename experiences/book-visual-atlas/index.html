@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A browser-only demonstration of source-grounded argument mapping. Build an evidence ledger from your own text.">
+<title>Book Visual Atlas — Evidence Workbench</title>
+<style>
+:root{--paper:#f6f3ec;--surface:#fffdfa;--ink:#282a28;--muted:#5e635e;--green:#264f43;--green-light:#e5efe7;--line:#d8d5c8;--violet:#513a66;--violet-light:#eee8f4;--amber:#865625;--amber-light:#f8ecd9;--red:#8a4d49;--red-light:#f8e9e7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:14px;line-height:1.5}button,select,input,textarea{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}a{color:var(--green);text-underline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b48ec9;outline-offset:3px}header{max-width:1440px;margin:auto;padding:26px 40px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:600 15px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}.toplinks{display:flex;gap:18px;align-items:center}.toplinks a{font-size:13px}main{max-width:1440px;margin:auto;padding:34px 40px 50px}.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:26px;align-items:end;margin-bottom:30px}h1{font:400 clamp(40px,5vw,68px)/1.04 Georgia,serif;margin:8px 0 16px;letter-spacing:-.04em}h2{font:600 22px Georgia,serif;margin:0 0 6px}h3{margin:0;font-size:13px}.small{font-size:13px;color:var(--muted)}.lede{font-size:16px;max-width:650px;margin:0;color:var(--muted)}.intro aside{border-left:3px solid var(--green);padding:5px 0 5px 18px;max-width:430px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:6px;font-size:13px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px}.btn:hover{border-color:var(--green);background:#f0f3ed}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#173c34}.btn:disabled{cursor:not-allowed;opacity:.5}.workspace{display:grid;grid-template-columns:minmax(290px,.9fr) minmax(0,1.65fr);gap:18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;padding:22px}.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.panel-title h2{margin:0}.label{font-size:12px;font-weight:650;display:block;margin:10px 0 6px}textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:9px 10px;line-height:1.35}textarea{resize:vertical;min-height:100px}.source-box{font:15px/1.6 Georgia,serif;min-height:118px}.source-list{display:grid;gap:7px;margin:14px 0 16px}.source-item{position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 10px 10px 42px;display:block;background:#faf8f2;text-align:left;width:100%;font:14px/1.55 Georgia,serif}.source-item .idx{position:absolute;left:10px;top:11px;font:650 11px system-ui;color:var(--green)}.source-item.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--green-light)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.divider{height:1px;background:var(--line);margin:20px 0}.map-top{display:flex;justify-content:space-between;gap:14px;align-items:start}.map-top .actions{justify-content:flex-end}.status{color:var(--green);font-size:12px;font-weight:650;margin:12px 0 0;min-height:18px}.status.error{color:var(--red)}.map{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.lane{background:#f8f6f0;border:1px solid var(--line);padding:13px;border-radius:9px;min-width:0;min-height:136px}.lane-head{display:flex;align-items:center;gap:7px;margin:0 0 12px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.count{margin-left:auto;font-size:11px;border-radius:20px;background:#e9e6dc;padding:2px 7px}.card{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-left:4px solid var(--green);padding:12px;border-radius:6px;margin-bottom:8px;overflow-wrap:anywhere;min-width:0}.card:last-child{margin-bottom:0}.card:hover,.card.active{box-shadow:0 0 0 2px var(--green)}.card.objection{border-left-color:var(--red)}.card.interpretation{border-left-color:var(--violet)}.card .entry{font:600 15px/1.45 Georgia,serif;margin:6px 0 8px}.pill{font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;background:var(--green-light);color:var(--green)}.pill.synthesis{color:var(--amber);background:var(--amber-light)}.pill.interpretation{color:var(--violet);background:var(--violet-light)}.ref{font-size:11px;font-weight:650;color:var(--muted)}.empty{font-size:12px;color:var(--muted);margin:18px 0 4px}.detail{border-top:1px solid var(--line);padding-top:17px}.detail-source{border-left:3px solid var(--green);padding:10px 13px;margin:12px 0;background:#f1f3ed;font:15px/1.5 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.detail-header{display:flex;align-items:center;gap:8px;justify-content:space-between}.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.text-break{overflow-wrap:anywhere}.foot{border-top:1px solid var(--line);margin-top:23px;padding:20px 0 0;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}.relative{position:relative}.hidden{display:none!important}@media(max-width:980px){header{padding:20px}main{padding:26px 20px}.intro{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.intro aside{max-width:none}.map-top{flex-wrap:wrap}.map-top .actions{justify-content:start}}@media(max-width:460px){header{align-items:flex-start;flex-direction:column;gap:8px}.panel{padding:16px}.map{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.intro{gap:15px}.foot{display:block}.toplinks{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RILIUM / Book Visual Atlas</div><nav class="toplinks"><a href="https://github.com/Ladyriley/book-visual-atlas">Project repository</a><a href="../../index.html">Riley's portfolio</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="small">Source-grounded reading, made tangible</div><h1>From text to<br>evidence.</h1><p class="lede">Build an inspectable evidence board from a passage. Select a source line, write a claim or interpretation, and export the record without losing the original context.</p></div>
+<aside><div class="small">Interactive public preview · Manual evidence workbench</div><p style="margin:6px 0 15px">Start with a short original practice passage, or enter your own material. Nothing is sent to a server.</p><div class="actions"><button class="btn" id="sample">Load example</button><button class="btn" id="blank">Blank workspace</button></div></aside>
+</section>
+<div class="workspace">
+<section class="panel" aria-labelledby="source-title">
+<div class="panel-title"><h2 id="source-title">Source passage</h2><span id="source-count" class="small"></span></div>
+<label for="source-text" class="label">One sentence or passage per line</label>
+<textarea class="source-box" id="source-text" spellcheck="false" aria-describedby="source-help"></textarea>
+<p class="small" id="source-help">Applying a changed passage clears the board, so old annotations cannot be attached to new text accidentally.</p>
+<button class="btn" id="apply-source">Apply source</button>
+<div id="source-list" class="source-list" role="group" aria-label="Select a source line"></div>
+<div class="divider"></div>
+<h2>New annotation</h2>
+<form id="entry-form">
+<label class="label" for="entry-text">Paraphrase or note</label>
+<textarea id="entry-text" placeholder="Write a concise claim that you can trace to the source…" required maxlength="600"></textarea>
+<div class="form-grid"><div><label for="entry-role" class="label">Role on the board</label><select id="entry-role"><option>Claim</option><option>Reason</option><option>Objection</option><option>Interpretation</option></select></div><div><label for="entry-kind" class="label">Evidence type</label><select id="entry-kind"><option>Explicit in text</option><option>Analytical synthesis</option><option>Visual interpretation</option></select></div></div>
+<label class="label" for="entry-ref">Source anchor</label>
+<select id="entry-ref" required></select>
+<button class="btn primary" style="margin-top:14px" id="add-entry" type="submit">Add annotation</button>
+</form>
+<div class="status" role="status" id="source-status"></div>
+</section>
+<section class="panel" aria-labelledby="map-title">
+<div class="map-top"><div><h2 id="map-title">Evidence board</h2><div id="entry-count" class="small"></div></div><div class="actions"><button id="markdown" class="btn">Export Markdown</button><button id="json" class="btn">Export JSON</button></div></div>
+<div class="legend" aria-label="Evidence types"><span class="pill">Explicit in text</span><span class="pill synthesis">Analytical synthesis</span><span class="pill interpretation">Visual interpretation</span></div>
+<p class="small" style="margin:0">The columns organize your own annotations by role. They do not imply logical validity or prove relationships.</p>
+<div id="map" class="map" aria-label="Evidence board"></div>
+<div class="detail" id="detail"><div class="detail-header"><h2>Source trace</h2><button id="remove" class="btn hidden" type="button">Remove selected</button></div><div id="detail-content" class="small">Select an annotation to inspect its source.</div></div>
+<div class="status" role="status" id="export-status"></div>
+</section>
+</div>
+<footer class="foot"><span class="small">This preview is a manual tool, not an AI model or automatic argument extractor. Exports retain the original source lines, paraphrases and evidence labels. Original example text is invented, not a quotation.</span><a href="https://github.com/Ladyriley/book-visual-atlas/blob/main/SKILL.md">Explore the agent workflow</a></footer>
+</main>
+<script>
+'use strict';
+const ROLES=['Claim','Reason','Objection','Interpretation'];
+const KINDS=['Explicit in text','Analytical synthesis','Visual interpretation'];
+const EXAMPLE_LINES=['A notebook is useful when its entries can be found again.','A consistent index makes retrieval easier, but an index cannot make an inaccurate entry true.'];
+const EXAMPLE_ENTRIES=[
+ {id:1,text:'Retrievable entries contribute to a useful notebook.',role:'Claim',kind:'Explicit in text',ref:0},
+ {id:2,text:'A consistent index makes entries easier to retrieve.',role:'Reason',kind:'Explicit in text',ref:1},
+ {id:3,text:'A good index cannot turn an inaccurate entry into a true one.',role:'Objection',kind:'Explicit in text',ref:1},
+ {id:4,text:'A reliable note system needs both findability and accuracy.',role:'Interpretation',kind:'Analytical synthesis',ref:1}
+];
+function sourceLines(text){return String(text).split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}
+function validateEntry(e,lines){return !!e.text.trim()&&e.text.length<=600&&ROLES.includes(e.role)&&KINDS.includes(e.kind)&&Number.isInteger(e.ref)&&e.ref>=0&&e.ref<lines.length}
+function safeCell(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\|/g,'&#124;').replace(/[\r\n]+/g,' ')}
+function markdownText(lines,entries){return ['# Source-grounded evidence board','','## Source',...lines.map((line,i)=>'- S'+(i+1)+': '+safeCell(line)),'','## Annotations','| Role | Annotation | Evidence type | Source anchor |','| --- | --- | --- | --- |',...entries.map(e=>'| '+safeCell(e.role)+' | '+safeCell(e.text)+' | '+safeCell(e.kind)+' | S'+(e.ref+1)+' |'),'','Manual annotation; source attribution and classification are not independent fact verification.',''].join('\n')}
+function jsonText(lines,entries){return JSON.stringify({format:'book-visual-atlas-evidence-board',version:1,source:lines.map((text,i)=>({anchor:'S'+(i+1),text})),annotations:entries.map(e=>({role:e.role,evidence_type:e.kind,annotation:e.text,source_anchor:'S'+(e.ref+1)})),scope:'Manual evidence annotation; no model validation.'},null,2)}
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+let lines=[],entries=[],selectedRef=0,selectedId=null,nextId=1;
+const roleClasses={Claim:'claim',Reason:'reason',Objection:'objection',Interpretation:'interpretation'};
+const kindClasses={'Explicit in text':'','Analytical synthesis':'synthesis','Visual interpretation':'interpretation'};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+function msg(id,text,isError=false){const n=$(id);n.textContent=text;n.classList.toggle('error',isError)}
+function renderSources(){
+  $('source-count').textContent=lines.length+' source '+(lines.length===1?'line':'lines');$('source-list').replaceChildren();$('entry-ref').replaceChildren();
+  lines.forEach((line,i)=>{const b=el('button','source-item'+(i===selectedRef?' selected':''));b.type='button';b.setAttribute('aria-pressed',i===selectedRef?'true':'false');b.append(el('span','idx','S'+(i+1)),el('span','text-break',line));b.addEventListener('click',()=>{selectedRef=i;renderSources()});$('source-list').append(b);
+  const opt=el('option','', 'S'+(i+1)+' · '+(line.length>72?line.slice(0,72)+'…':line));opt.value=String(i);$('entry-ref').append(opt)});
+  if(lines.length)$('entry-ref').value=String(selectedRef);$('add-entry').disabled=!lines.length;
+}
+function renderBoard(){
+  $('entry-count').textContent=entries.length+' '+(entries.length===1?'annotation':'annotations')+' · '+lines.length+' source lines';$('map').replaceChildren();
+  ROLES.forEach(role=>{const lane=el('section','lane');const list=entries.filter(e=>e.role===role);const head=el('h3','lane-head');head.append(el('span','',role),el('span','count',String(list.length)));lane.append(head);
+    if(!list.length)lane.append(el('p','empty','No annotations yet.'));
+    for(const e of list){const b=el('button','card '+roleClasses[role]+(selectedId===e.id?' active':''));b.type='button';b.setAttribute('aria-pressed',selectedId===e.id?'true':'false');b.append(el('span','pill '+kindClasses[e.kind],e.kind),el('p','entry',e.text),el('span','ref','SOURCE S'+(e.ref+1)));b.addEventListener('click',()=>{selectedId=e.id;renderBoard()});lane.append(b)}$('map').append(lane)});
+  const active=entries.find(e=>e.id===selectedId);$('remove').classList.toggle('hidden',!active);$('detail-content').replaceChildren();
+  if(active){$('detail-content').append(el('p','text-break',active.role+' · '+active.kind+' · S'+(active.ref+1)),el('div','detail-source',lines[active.ref]),el('p','text-break','Annotation: '+active.text))}
+  else $('detail-content').append(el('p','small','Select an annotation to inspect its source.'));
+  $('markdown').disabled=!entries.length;$('json').disabled=!entries.length;
+}
+function fresh(newLines,newEntries){lines=newLines;entries=newEntries.map(e=>({...e}));nextId=entries.reduce((m,e)=>Math.max(m,e.id+1),1);selectedRef=0;selectedId=entries[0]?.id??null;$('source-text').value=lines.join('\n');$('entry-text').value='';renderSources();renderBoard();msg('export-status','')}
+function canReset(){return !entries.length||window.confirm('Replace the current workspace and its annotations? Export first if you want to keep them.')}
+$('sample').addEventListener('click',()=>{if(canReset()){fresh(EXAMPLE_LINES,EXAMPLE_ENTRIES);msg('source-status','Original practice example loaded.')}});
+$('blank').addEventListener('click',()=>{if(canReset()){fresh([],[]);msg('source-status','Add your own source to begin.');$('source-text').focus()}});
+$('apply-source').addEventListener('click',()=>{const next=sourceLines($('source-text').value);if(!next.length){msg('source-status','Enter at least one source line.',true);return}if(JSON.stringify(next)===JSON.stringify(lines)){msg('source-status','Source is already applied.');return}if(!canReset())return;fresh(next,[]);msg('source-status','New source applied. Select a line to add an annotation.')});
+$('entry-ref').addEventListener('change',()=>{selectedRef=Number($('entry-ref').value);renderSources()});
+$('entry-form').addEventListener('submit',ev=>{ev.preventDefault();if(JSON.stringify(sourceLines($('source-text').value))!==JSON.stringify(lines)){msg('source-status','Apply the edited source before adding annotations.',true);return}const e={id:nextId,text:$('entry-text').value.trim(),role:$('entry-role').value,kind:$('entry-kind').value,ref:Number($('entry-ref').value)};if(!validateEntry(e,lines)){msg('source-status','Enter a valid note and source anchor.',true);return}nextId++;entries.push(e);selectedId=e.id;$('entry-text').value='';renderBoard();msg('source-status','Annotation added and linked to S'+(e.ref+1)+'.')});
+$('remove').addEventListener('click',()=>{entries=entries.filter(e=>e.id!==selectedId);selectedId=entries[0]?.id??null;renderBoard();msg('export-status','Annotation removed.')});
+function exportFile(type){if(!entries.length)return;if(JSON.stringify(sourceLines($('source-text').value))!==JSON.stringify(lines)){msg('export-status','Apply the edited source before exporting, or restore the original text.',true);return}const data=type==='md'?markdownText(lines,entries):jsonText(lines,entries);const blob=new Blob([data],{type:type==='md'?'text/markdown;charset=utf-8':'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='evidence-board.'+type;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('export-status','Export prepared: evidence-board.'+type)}
+$('markdown').addEventListener('click',()=>exportFile('md'));$('json').addEventListener('click',()=>exportFile('json'));fresh(EXAMPLE_LINES,EXAMPLE_ENTRIES)
+}
+</script>
+</body>
+</html>
