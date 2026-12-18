@@ -4,6 +4,8 @@
 
 A static portfolio connecting the reasoning behind a project with its language, structure and interaction. Each case distinguishes independent concepts, local prototypes and published artifacts.
 
+**[Live portfolio](https://ladyriley.github.io/riley-archive-of-becoming/) · [Six technical projects](https://ladyriley.github.io/riley-archive-of-becoming/#builds) · [GitHub profile](https://github.com/Ladyriley)**
+
 ## Start here
 
 | Work | Inspect | Status and limits |
@@ -12,6 +14,8 @@ A static portfolio connecting the reasoning behind a project with its language, 
 | **Midnight Bookshop** | [Browser build](experiences/bookshop) · [Case study](projects/bookstore.html) | Published browser prototype with local progress. Built assets are included; this is not a complete development-source repository. |
 | **PHILOSOPHY IS RIGHT.** | [Case study](projects/philosophy.html) | Independent cultural-event concept; not an event that has taken place. |
 | **Image Restoration Studio** | [Case study](projects/restoration.html) | Documents a local prototype and its validation limits; not a hosted restoration service. |
+| **Book Visual Atlas** | [Live evidence workbench](https://ladyriley.github.io/riley-archive-of-becoming/experiences/book-visual-atlas/) | Browser-only manual annotation and export; not the complete agent skill. |
+| **RILIUM Cast** | [Generated Casting Book](https://ladyriley.github.io/riley-archive-of-becoming/experiences/rilium-cast/casting-book.html) | Previously verified text artifact from fictional inputs, not a live casting server or image generator. |
 
 For a runnable personal-AI memory-policy experiment, see [Memory & Evaluation](https://github.com/Ladyriley/Ladyriley/tree/main/projects/memory-eval).
 
@@ -21,7 +25,7 @@ For a runnable personal-AI memory-policy experiment, see [Memory & Evaluation](h
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The portfolio can also be served by a static host. No public deployment URL is asserted here.
+Open http://localhost:8000. The portfolio is published through GitHub Pages at the live link above.
 
 ## Repository map
 
@@ -29,6 +33,8 @@ Open http://localhost:8000. The portfolio can also be served by a static host. N
 - `projects/`: bilingual case-study pages.
 - `projects-data.js`, `projects.json`, `catalog.json`: project and material indexes.
 - `experiences/bookshop/`: browser game build and third-party license notices.
+- `experiences/book-visual-atlas/`: browser-only evidence workbench preview.
+- `experiences/rilium-cast/`: generated fictional casting-book example.
 - `materials/`, `downloads/`: existing supporting materials and project packages.
 
 ## Reading the evidence
