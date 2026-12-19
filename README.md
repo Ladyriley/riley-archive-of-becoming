@@ -15,7 +15,7 @@ A static portfolio connecting the reasoning behind a project with its language, 
 | **PHILOSOPHY IS RIGHT.** | [Case study](projects/philosophy.html) | Independent cultural-event concept; not an event that has taken place. |
 | **Image Restoration Studio** | [Case study](projects/restoration.html) | Documents a local prototype and its validation limits; not a hosted restoration service. |
 | **Book Visual Atlas** | [Live evidence workbench](https://ladyriley.github.io/riley-archive-of-becoming/experiences/book-visual-atlas/) | Browser-only manual annotation and export; not the complete agent skill. |
-| **RILIUM Cast** | [Generated Casting Book](https://ladyriley.github.io/riley-archive-of-becoming/experiences/rilium-cast/casting-book.html) | Previously verified text artifact from fictional inputs, not a live casting server or image generator. |
+| **RILIUM Cast** | [Interactive continuity preview](https://ladyriley.github.io/riley-archive-of-becoming/experiences/rilium-cast/) · [Generated Casting Book](https://ladyriley.github.io/riley-archive-of-becoming/experiences/rilium-cast/casting-book.html) | Text-profile comparison and shot prompts; no image generator or full local backend. |
 
 For a runnable personal-AI memory-policy experiment, see [Memory & Evaluation](https://github.com/Ladyriley/Ladyriley/tree/main/projects/memory-eval).
 
@@ -34,7 +34,7 @@ Open http://localhost:8000. The portfolio is published through GitHub Pages at t
 - `projects-data.js`, `projects.json`, `catalog.json`: project and material indexes.
 - `experiences/bookshop/`: browser game build and third-party license notices.
 - `experiences/book-visual-atlas/`: browser-only evidence workbench preview.
-- `experiences/rilium-cast/`: generated fictional casting-book example.
+- `experiences/rilium-cast/`: browser continuity preview and generated fictional casting-book example.
 - `materials/`, `downloads/`: existing supporting materials and project packages.
 
 ## Reading the evidence
